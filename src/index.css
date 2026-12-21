@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Monaco active line synchronization highlight */
+.codetutor-active-line {
+  background: rgba(79, 70, 229, 0.14);
+}
+.dark .codetutor-active-line {
+  background: rgba(129, 140, 248, 0.22);
+}
+.codetutor-active-glyph {
+  background: #4f46e5;
+  width: 3px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+.dark .codetutor-active-glyph {
+  background: #818cf8;
+}
+
+.codetutor-bug-line {
+  background: rgba(220, 38, 38, 0.12);
+}
+.dark .codetutor-bug-line {
+  background: rgba(248, 113, 113, 0.16);
+}
+
+.codetutor-bookmark-glyph {
+  background: #d97706;
+  width: 4px !important;
+  margin-left: 2px;
+  border-radius: 999px;
+}
+
+/* Subtle refined scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1106 @@
+# CODETUTOR AI
+## Complete Unified Product Requirements Document (Master PRD)
+
+**Product Name:** CodeTutor AI  
+**Tagline:** Understand Code. Master Logic.  
+**Product Category:** AI-Powered Programming Education Platform  
+**AI Provider:** Google Gemini  
+**Platform:** Responsive Web Application  
+**Primary Audience:** Programming Beginners, Polytechnic Students, University Students and Developers.
+
+---
+
+# 1. PRODUCT VISION
+
+Build a powerful AI-powered programming education platform that transforms any programming code into an interactive learning experience.
+
+A student should be able to paste any programming code, upload a source file or submit a code screenshot and receive a complete explanation from an AI teacher.
+
+The AI must explain:
+
+- Every meaningful line of code.
+- Every important syntax component.
+- Why each line is written.
+- How the programming logic works.
+- How the program executes.
+- How variables and memory values change.
+- How the final output is produced.
+- What mistakes beginners commonly make.
+
+The platform must support three synchronized learning experiences:
+
+1. **Read:** Detailed written explanations.
+2. **Listen:** Natural AI voice narration.
+3. **Visualize:** Interactive code highlighting and execution visualization.
+
+Students must also be able to interrupt the AI, ask questions using their microphone and have a natural two-way conversation with their programming tutor.
+
+**Core Philosophy:**
+
+"Don't just explain code. Teach students to understand, visualize and think like programmers."
+
+# 2. TARGET AUDIENCE
+
+- Complete programming beginners.
+- Polytechnic and Diploma students.
+- University students.
+- Competitive programming learners.
+- Self-taught programmers.
+- Developers learning unfamiliar programming languages.
+
+The AI must adapt its teaching style according to the student's knowledge level.
+
+# 3. PROGRAMMING LANGUAGE SUPPORT
+
+Implement automatic programming language detection.
+
+Initial language support:
+
+- C
+- C++
+- Java
+- Python
+- JavaScript
+- TypeScript
+- C#
+- PHP
+- Dart
+- Go
+- Rust
+- Kotlin
+- Swift
+- Ruby
+- HTML
+- CSS
+- SQL
+- Bash
+- R
+- MATLAB
+
+Allow manual language selection.
+
+Architecture must support additional languages without requiring a complete application redesign.
+
+Distinguish between language explanation support and actual code execution support.
+
+# 4. CORE FEATURE: SMART CODE INPUT
+
+Create a powerful code input system.
+
+Students must be able to:
+
+- Paste source code.
+- Write code using Monaco Editor.
+- Upload programming files.
+- Upload code screenshots.
+- Select programming languages.
+- Automatically detect programming languages.
+- Replace or clear source code.
+- Import public code snippets in future versions.
+
+Support common file extensions such as `.java`, `.py`, `.js`, `.ts`, `.cpp`, `.c`, `.html`, `.css`, `.php` and `.dart`.
+
+For screenshot uploads, use OCR and visual understanding to extract code.
+
+Preserve indentation and line breaks. Mark uncertain OCR characters and allow students to correct extracted code before analysis.
+
+# 5. CORE FEATURE: LINE-BY-LINE EXPLANATION
+
+This is the primary functionality of CodeTutor AI.
+
+Analyze the complete source code and explain every meaningful line without skipping important concepts.
+
+For each line, provide:
+
+1. Original line number.
+2. Original source code.
+3. Concept name.
+4. What the line does.
+5. Why it is needed.
+6. How it works.
+7. Detailed syntax breakdown.
+8. Real-life analogy.
+9. Common mistakes.
+10. Related programming concepts.
+
+### Example
+
+Input:
+
+```java
+class Main {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 20;
+        int sum = a + b;
+        System.out.println(sum);
+    }
+}
+```
+
+Expected explanation for:
+
+`int a = 10;`
+
+- What: Creates an integer variable named a.
+- Why: Stores a numerical value for later use.
+- How: Assigns the value 10 to variable a.
+- Syntax:
+  - `int` = Integer data type.
+  - `a` = Variable identifier.
+  - `=` = Assignment operator.
+  - `10` = Integer literal.
+  - `;` = Statement terminator.
+- Real-life analogy: A labeled storage box named a containing the number 10.
+- Common mistakes: Using an incompatible data type or forgetting the semicolon.
+
+Explain structural lines such as braces according to their role. Do not produce repetitive or meaningless explanations for empty lines.
+
+# 6. INTERACTIVE CODE HIGHLIGHTING
+
+Synchronize the source code editor with the explanation panel.
+
+Requirements:
+
+- Clicking a source line selects its explanation.
+- Clicking an explanation highlights its source line.
+- Current line must have a visible highlight.
+- Provide previous and next navigation.
+- Preserve original source line numbers.
+- Support large source files efficiently.
+- Synchronize highlighting with voice narration.
+
+# 7. LOGIC BREAKDOWN ENGINE
+
+Explain the algorithmic thinking behind the program.
+
+Identify:
+
+- Variables.
+- Data types.
+- Operators.
+- Expressions.
+- Conditions.
+- Loops.
+- Functions.
+- Methods.
+- Classes.
+- Objects.
+- Arrays.
+- Collections.
+- Data structures.
+- Recursion.
+- Algorithms.
+- Error handling.
+- Input and output.
+
+Explain how different components interact.
+
+Generate simplified pseudocode where useful.
+
+Explain the relationship between individual lines rather than treating every line as an isolated statement.
+
+# 8. EXECUTION FLOW VISUALIZER
+
+Build an interactive execution visualization system.
+
+Features:
+
+- Step-by-step execution timeline.
+- Current executing line.
+- Variable memory table.
+- Variable value changes.
+- Loop iteration counter.
+- Conditional branch visualization.
+- Function call visualization.
+- Input and output tracking.
+- Play, pause, next and previous controls.
+
+Example:
+
+```java
+for(int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+```
+
+Display:
+
+| Iteration | i | Condition | Output |
+|---|---:|---|---:|
+| 1 | 1 | True | 1 |
+| 2 | 2 | True | 2 |
+| 3 | 3 | True | 3 |
+| 4 | 4 | True | 4 |
+| 5 | 5 | True | 5 |
+| 6 | 6 | False | Stop |
+
+Important:
+
+Use actual execution traces when available.
+
+If execution is simulated using AI reasoning, explicitly label it as a simulated execution trace.
+
+Never represent AI-generated predictions as verified compiler output.
+
+# 9. GEMINI AI VOICE TEACHING SYSTEM
+
+This is one of the most important features of CodeTutor AI.
+
+The application must provide natural spoken explanations alongside written explanations.
+
+The AI should feel like a real programming teacher who is teaching the student personally.
+
+Use two complementary Gemini voice technologies.
+
+## 9.1 Gemini Text-to-Speech (TTS)
+
+Use Google's currently supported Gemini Text-to-Speech models.
+
+Model selection must be configurable through environment variables.
+
+Recommended architecture:
+
+- A fast TTS model for normal lesson narration.
+- A higher-quality supported TTS model when required and affordable.
+
+Responsibilities:
+
+- Convert written explanations into natural speech.
+- Narrate programming concepts.
+- Explain individual code lines.
+- Support natural Bangla-English mixed teaching.
+- Maintain consistent voice characteristics.
+- Generate audio in manageable chunks.
+- Support configurable voice style and speaking speed where supported.
+
+The written explanation must remain the authoritative content.
+
+TTS must narrate the approved written explanation rather than independently inventing different information.
+
+## 9.2 Gemini Live API
+
+Integrate Google's Gemini Live API for real-time voice conversations.
+
+Use the currently supported Live API model.
+
+Responsibilities:
+
+- Real-time microphone input.
+- Natural spoken AI responses.
+- Two-way voice conversations.
+- Follow-up questions.
+- Context-aware tutoring.
+- Interrupting ongoing AI speech.
+- Voice-based concept clarification.
+- Voice-based coding questions.
+- Conversational learning exercises.
+
+The Live API must maintain the current programming lesson context.
+
+The student must be able to interrupt the AI naturally.
+
+## 9.3 Three Voice Teaching Modes
+
+### Mode A: Listen & Learn
+
+The AI narrates the entire programming lesson.
+
+Features:
+
+- Automatic narration.
+- Synchronized code highlighting.
+- Synchronized written explanation highlighting.
+- Play and pause.
+- Previous and next explanation.
+- Playback speed control.
+- Mute.
+- Replay individual explanations.
+- Continue from the last completed line.
+
+### Mode B: Line-by-Line Voice Tutor
+
+The AI teaches one programming line at a time.
+
+For each line:
+
+1. Highlight the original code line.
+2. Display its written explanation.
+3. Narrate the explanation.
+4. Explain technical terms.
+5. Pause after completing the explanation when guided mode is enabled.
+6. Wait for the student to continue.
+
+Students must be able to replay any explanation.
+
+### Mode C: Live Voice Conversation
+
+Provide a real-time conversational programming tutor.
+
+Example:
+
+Student: "Why are we using static here?"
+
+AI: Explains the purpose of static in simple Bangla with a practical example.
+
+Student: "What happens if I remove it?"
+
+AI: Explains the consequences in the context of the current Java program.
+
+Features:
+
+- Microphone activation.
+- Real-time audio streaming.
+- Natural spoken responses.
+- Interrupt and resume.
+- Conversation transcript.
+- Context-aware follow-up questions.
+- Mute and disconnect.
+- Clear microphone permission states.
+- Visual microphone activity indicator.
+
+The student must be able to switch between narration and conversational tutoring.
+
+## 9.4 Synchronized Voice and Text Engine
+
+This is a critical requirement.
+
+The code editor, written explanation and audio narration must remain synchronized.
+
+Example:
+
+When the AI explains Line 3:
+
+- Line 3 must be highlighted in the code editor.
+- Line 3 explanation must be highlighted in the explanation panel.
+- The corresponding narration must play.
+- The active line indicator must remain visible.
+- When narration completes, the next line can become active.
+
+Use sentence-level or segment-level synchronization metadata.
+
+Each explanation segment should have:
+
+- Segment ID.
+- Source line number.
+- Written text.
+- Audio chunk reference.
+- Playback status.
+- Start and end timing when available.
+
+Do not rely on one long audio file with guessed timing.
+
+Generate manageable narration chunks and synchronize them with the corresponding explanation segments.
+
+Handle buffering and audio playback failures without losing lesson progress.
+
+## 9.5 Voice Controls UI
+
+Provide a dedicated voice control interface.
+
+Required controls:
+
+- Play.
+- Pause.
+- Resume.
+- Stop.
+- Replay.
+- Previous line.
+- Next line.
+- Playback speed.
+- Voice selection where supported.
+- Microphone activation.
+- Interrupt AI.
+- Live conversation mode.
+- Volume control.
+- Audio generation status.
+
+Show a waveform or audio activity visualization when appropriate.
+
+## 9.6 Voice Language Support
+
+Primary teaching language: Bangla.
+
+Also support:
+
+- English.
+- Bangla-English mixed explanations.
+
+The AI must pronounce programming terminology clearly.
+
+Examples:
+
+- Variable.
+- Function.
+- Loop.
+- Condition.
+- Array.
+- Object.
+- Compiler.
+- Syntax.
+- Boolean.
+
+Do not unnecessarily translate established English programming terminology into unnatural Bangla.
+
+The AI should sound like a knowledgeable Bangladeshi programming teacher.
+
+Voice quality and pronunciation must be tested with actual Bangla-English mixed programming explanations.
+
+## 9.7 Voice Teaching Personality
+
+Voice narration must:
+
+- Sound natural and conversational.
+- Avoid robotic textbook-style delivery.
+- Explain one concept at a time.
+- Use appropriate pauses.
+- Avoid speaking excessively fast.
+- Explain difficult terms clearly.
+- Use simple real-life analogies.
+- Maintain consistent teaching tone.
+- Avoid reading code punctuation mechanically.
+
+Students should feel that someone is actually teaching them, not simply reading a document aloud.
+
+# 10. INTERACTIVE AI PROGRAMMING TUTOR
+
+Provide a contextual AI chat interface.
+
+Students can ask:
+
+- Explain this line again.
+- Why is static used here?
+- What happens if I remove this variable?
+- Can I write this without a Boolean variable?
+- Explain with a real-life example.
+- Show another solution.
+- Why does this loop stop?
+- What is the difference between these approaches?
+
+Support:
+
+- Text-based questions.
+- Voice-based questions.
+- Selected-line questions.
+- Contextual follow-ups.
+- Conversation history.
+- Bangla and English.
+
+The AI must understand the current code and previously discussed concepts.
+
+# 11. BUG DETECTIVE
+
+Automatically detect:
+
+- Syntax errors.
+- Runtime errors.
+- Logical errors.
+- Type errors.
+- Potential edge cases.
+- Common beginner mistakes.
+
+For each error:
+
+1. Identify the relevant line.
+2. Explain the root cause.
+3. Explain why the error happens.
+4. Provide corrected code.
+5. Highlight the correction.
+6. Explain why the corrected code works.
+7. Optionally narrate the explanation.
+
+Never silently modify the student's original code.
+
+# 12. CODE IMPROVEMENT
+
+Provide three approaches when applicable:
+
+1. Beginner-friendly version.
+2. Clean and readable version.
+3. Optimized version.
+
+Explain differences in readability, performance and complexity.
+
+Preserve intended behavior unless a change is explicitly explained.
+
+# 13. LEARNING MODE
+
+After a major concept, generate learning exercises.
+
+Include:
+
+- Conceptual questions.
+- Syntax questions.
+- Logic questions.
+- Output prediction questions.
+- Coding challenges.
+
+Ask one question at a time.
+
+Support both text and voice answers.
+
+Evaluate answers and explain mistakes.
+
+Adapt question difficulty based on student performance.
+
+In guided teaching mode, do not automatically proceed to the next topic until the student demonstrates understanding or chooses to skip.
+
+# 14. CODE PLAYGROUND
+
+Provide an optional code execution environment.
+
+Students can modify source code and execute it to observe actual output.
+
+Use secure sandboxed execution.
+
+Requirements:
+
+- Execution time limits.
+- Memory limits.
+- Restricted network access.
+- Resource isolation.
+- Compiler output.
+- Runtime error display.
+- Execution status.
+
+Never execute arbitrary student code directly on the main application server.
+
+# 15. AI FLOWCHART GENERATOR
+
+Generate visual flowcharts from source code.
+
+Support:
+
+- Program start and end.
+- Input and output.
+- Processes.
+- Conditional branches.
+- Loop structures.
+- Function calls.
+
+Use Mermaid or an appropriate structured diagram renderer.
+
+# 16. LEARNING HISTORY
+
+Authenticated users can:
+
+- Save code analyses.
+- Reopen previous lessons.
+- Bookmark explanations.
+- Save important code lines.
+- View tutor conversations.
+- Review quiz results.
+- Resume previous lessons.
+
+Persist lesson progress and narration position where appropriate.
+
+# 17. UI/UX DESIGN SYSTEM
+
+Create a premium, modern, minimal and developer-focused interface.
+
+Design inspiration:
+
+- Professional IDEs.
+- Modern AI SaaS platforms.
+- Interactive educational dashboards.
+
+Visual requirements:
+
+- Dark and light themes.
+- Responsive layouts.
+- Clean typography.
+- Consistent spacing.
+- Rounded cards.
+- Subtle borders.
+- Restrained animations.
+- Accessible color contrast.
+- Keyboard navigation.
+
+Suggested visual direction:
+
+- Primary accent: Indigo / Violet.
+- Dark background: Deep charcoal.
+- Light background: Neutral white.
+- Editor: Professional syntax highlighting.
+- Typography: Inter or Geist with appropriate Bangla font fallback.
+
+Avoid excessive gradients, decorative elements and unnecessary animations.
+
+## 17.1 Main Dashboard
+
+Include:
+
+- Welcome heading.
+- Large code input area.
+- Language selector.
+- Upload button.
+- Explain My Code button.
+- Recent lessons.
+- Learning tools.
+- Usage information.
+
+## 17.2 Analysis Workspace
+
+Desktop layout:
+
+LEFT PANEL:
+- Monaco Editor.
+- Language selector.
+- File information.
+- Code controls.
+
+CENTER PANEL:
+- Program overview.
+- Line-by-line explanation.
+- Syntax breakdown.
+- Logic explanation.
+- Execution visualization.
+
+RIGHT PANEL:
+- AI Tutor Chat.
+- Suggested questions.
+- Selected-line context.
+- Follow-up questions.
+
+BOTTOM OR FLOATING VOICE PANEL:
+- Narration controls.
+- Audio waveform.
+- Playback progress.
+- Microphone button.
+- Voice mode selector.
+- Current spoken segment.
+
+The voice panel must remain accessible without covering important editor content.
+
+Mobile layout:
+
+Use tab-based navigation:
+
+- Code.
+- Explanation.
+- Execution.
+- Tutor.
+
+Keep voice controls accessible through a compact persistent player.
+
+Do not force a three-column interface on mobile.
+
+## 17.3 Required Pages
+
+- `/` — Landing Page.
+- `/dashboard` — Student Dashboard.
+- `/learn` — Code Analysis Workspace.
+- `/history` — Previous Lessons.
+- `/practice` — Learning Challenges.
+- `/bookmarks` — Saved Explanations.
+- `/settings` — User Preferences.
+
+# 18. TECHNOLOGY STACK
+
+Frontend:
+- React.
+- Vite.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide Icons.
+- Monaco Editor.
+- Framer Motion.
+
+Backend:
+- Supabase Edge Functions.
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+
+AI:
+- Google Gemini API.
+- Gemini Text-to-Speech.
+- Gemini Live API.
+- Structured JSON Output.
+- Tree-sitter / Language Parsers.
+
+Audio:
+- Browser Web Audio APIs.
+- MediaStream APIs.
+- WebSocket-based streaming where required by the supported API.
+- Audio chunk management.
+- Playback synchronization.
+
+Deployment:
+- Vercel.
+- Supabase.
+
+Keep all model identifiers configurable.
+
+Verify the currently supported Gemini models, API capabilities, pricing, audio formats and regional availability before implementation.
+
+# 19. SYSTEM ARCHITECTURE
+
+Main architecture:
+
+Student Interface
+↓
+React + Vite
+↓
+Supabase Authentication
+↓
+Secure Backend / Edge Functions
+↓
+Code Parser + Language Detection
+↓
+Gemini Analysis Engine
+↓
+Structured Explanation JSON
+↓
+Explanation Renderer
+↓
+Synchronized Voice Narration
+↓
+Interactive Code Highlighting
+↓
+Execution Visualizer
+
+Voice Conversation Architecture:
+
+Student Microphone
+↓
+Secure Real-Time Session
+↓
+Gemini Live API
+↓
+AI Voice Response
+↓
+Audio Playback + Conversation Transcript
+↓
+Contextual Tutor Interface
+
+Security requirements:
+
+- Never expose API keys in frontend code.
+- Use secure backend functions.
+- Use short-lived session credentials or ephemeral tokens where supported for real-time connections.
+- Do not expose permanent Gemini credentials to browsers.
+- Validate all requests.
+- Implement user-level usage quotas.
+- Protect user data.
+
+# 20. DATABASE DESIGN
+
+Create these tables:
+
+### profiles
+- id
+- display_name
+- preferred_language
+- skill_level
+- created_at
+
+### lessons
+- id
+- user_id
+- title
+- language
+- source_code
+- created_at
+
+### code_analyses
+- id
+- lesson_id
+- analysis_json
+- model_used
+- created_at
+
+### chat_messages
+- id
+- lesson_id
+- role
+- content
+- interaction_type
+- created_at
+
+### bookmarks
+- id
+- user_id
+- lesson_id
+- line_number
+- note
+- created_at
+
+### quiz_attempts
+- id
+- user_id
+- lesson_id
+- question
+- submitted_answer
+- evaluation
+- created_at
+
+### user_preferences
+- id
+- user_id
+- theme
+- explanation_language
+- explanation_level
+- voice_enabled
+- voice_speed
+- voice_preference
+- teaching_mode
+
+### voice_sessions
+- id
+- user_id
+- lesson_id
+- session_type
+- voice_model
+- duration_seconds
+- created_at
+
+### narration_segments
+- id
+- lesson_id
+- segment_index
+- line_start
+- line_end
+- narration_text
+- audio_storage_path
+- duration_ms
+- created_at
+
+### usage_logs
+- id
+- user_id
+- model_used
+- token_usage
+- audio_usage
+- request_type
+- created_at
+
+Implement foreign keys, indexes, data validation and Supabase Row Level Security.
+
+Do not store unnecessary raw audio recordings. Store transcripts and lesson metadata where possible, subject to the user's privacy settings.
+
+# 21. PERFORMANCE AND COST MANAGEMENT
+
+Voice and AI usage can become expensive.
+
+Implement:
+
+- Request rate limiting.
+- Per-user usage quotas.
+- Token usage tracking.
+- Audio generation tracking.
+- Maximum input size.
+- Chunked analysis.
+- Chunked audio generation.
+- Caching where appropriate.
+- Retry handling.
+- Cancellation of unnecessary requests.
+- Configurable model selection.
+
+Do not regenerate audio when an unchanged explanation already has a valid cached narration.
+
+Use a fast model for ordinary questions and reserve more capable models for complex analysis.
+
+Provide a usage indicator to users.
+
+# 22. SECURITY AND PRIVACY
+
+Mandatory requirements:
+
+- Secure Gemini API access.
+- Supabase Row Level Security.
+- Request validation.
+- File upload validation.
+- Secure audio session management.
+- Sandboxed code execution.
+- Rate limiting.
+- User-level quotas.
+- Restricted execution resources.
+- Safe rendering of AI-generated content.
+- Microphone permission handling.
+- Clear audio recording and privacy disclosures.
+
+Never assume that a user has granted microphone permission.
+
+Do not continuously record the student's microphone.
+
+Only activate audio capture when the user explicitly starts a voice session.
+
+# 23. ERROR HANDLING
+
+Handle:
+
+- Invalid code.
+- Incomplete source code.
+- Unsupported languages.
+- Incorrect language detection.
+- Gemini API failures.
+- API quota exhaustion.
+- Malformed JSON.
+- Network interruption.
+- File upload failures.
+- Microphone permission denial.
+- Audio generation failures.
+- Audio playback failures.
+- Live API disconnection.
+- Code execution timeout.
+- Authentication errors.
+
+Show understandable messages and retry controls.
+
+If narration fails, written explanations must remain fully accessible.
+
+If voice connectivity fails, students must still be able to use text-based tutoring.
+
+# 24. DEVELOPMENT ROADMAP
+
+Build the product in four phases.
+
+## PHASE 1 — CORE PROGRAMMING TUTOR
+
+- Project initialization.
+- Responsive dashboard.
+- Monaco Editor.
+- Code input and file upload.
+- Language detection.
+- Gemini integration.
+- Structured AI analysis.
+- Line-by-line explanations.
+- Syntax breakdown.
+- Logic breakdown.
+- Interactive code highlighting.
+- Contextual text tutor.
+
+## PHASE 2 — VOICE TEACHING
+
+- Gemini Text-to-Speech integration.
+- Listen & Learn mode.
+- Line-by-line narration.
+- Synchronized text highlighting.
+- Synchronized code highlighting.
+- Audio controls.
+- Playback speed.
+- Bangla-English voice testing.
+- Gemini Live API integration.
+- Microphone-based conversation.
+- Voice interruption and follow-up questions.
+
+## PHASE 3 — INTERACTIVE LEARNING
+
+- Authentication.
+- Saved lessons.
+- Chat history.
+- Bookmarks.
+- Learning questions.
+- Quiz evaluation.
+- Bug detection.
+- Code improvement.
+- Execution visualizer.
+
+## PHASE 4 — ADVANCED PLATFORM
+
+- Secure code playground.
+- AI flowchart generator.
+- Screenshot OCR.
+- Voice-based learning exercises.
+- Learning analytics.
+- Additional language execution support.
+- Personalized learning recommendations.
+
+Complete and test each phase before moving to the next.
+
+# 25. ACCEPTANCE CRITERIA
+
+The MVP must satisfy the following:
+
+1. Students can submit Java and Python code.
+2. The system automatically detects programming languages.
+3. Every meaningful code line receives an explanation.
+4. Original line numbers remain accurate.
+5. Syntax components are individually explained.
+6. The AI explains what, why and how.
+7. Code lines and explanations are synchronized.
+8. Students can ask contextual questions.
+9. Students can select Bangla or English.
+10. The application works on desktop and mobile.
+11. Gemini API keys are never exposed to browsers.
+
+Voice acceptance criteria:
+
+12. Students can listen to written explanations.
+13. Voice narration matches the written explanation.
+14. The active source line is highlighted during narration.
+15. Students can pause, resume and replay.
+16. Students can navigate between narration segments.
+17. Students can ask questions using their microphone.
+18. The AI can respond with natural speech.
+19. Students can interrupt the AI.
+20. The AI maintains the current lesson context during voice conversations.
+21. Text tutoring remains available if voice fails.
+22. Microphone permissions and privacy are handled properly.
+
+# 26. MASTER AI CODING AGENT INSTRUCTIONS
+
+You are a senior full-stack engineer, AI application architect and product designer.
+
+Your task is to build CodeTutor AI according to this complete PRD.
+
+Follow these instructions:
+
+1. Build a real, functional application, not a static mockup.
+2. Do not omit requirements from this PRD.
+3. Use reusable React components.
+4. Maintain strict TypeScript types.
+5. Keep frontend, backend, AI, audio and database logic separated.
+6. Implement secure Gemini API integration.
+7. Implement both text-based and voice-based teaching.
+8. Use structured AI responses.
+9. Preserve original source line numbers.
+10. Synchronize code highlighting, written explanations and voice narration.
+11. Use currently supported Gemini API models.
+12. Verify model availability and API documentation before implementation.
+13. Never expose secrets in frontend code.
+14. Implement proper loading, error and empty states.
+15. Make implemented controls functional.
+16. Do not use placeholder buttons for advertised features.
+17. Make the interface fully responsive.
+18. Prioritize educational accuracy.
+19. Keep the application extensible.
+20. Document environment variables and deployment instructions.
+
+Development discipline:
+
+- First inspect the project structure.
+- Create a clear implementation plan.
+- Implement one phase at a time.
+- Test each completed feature.
+- Fix errors before moving forward.
+- Do not sacrifice working functionality to add more features.
+- Maintain a clear README and setup instructions.
+
+Do not claim a feature is complete until it has been implemented and tested.
+
+# FINAL PRODUCT OBJECTIVE
+
+CodeTutor AI must become a complete personal programming teacher.
+
+A student should be able to:
+
+1. Paste any programming code.
+2. Read a detailed explanation of every important line.
+3. Listen to the AI explaining the same code naturally.
+4. Watch the active code line being highlighted.
+5. Understand the program's execution visually.
+6. Ask the AI questions by typing or speaking.
+7. Interrupt the AI whenever something is unclear.
+8. Practice what they have learned.
+9. Return to previous lessons and continue learning.
+
+The final experience must combine:
+
+**AI Intelligence + Written Teaching + Voice Teaching + Visual Learning + Interactive Practice.**
+
+The ultimate goal is not simply to help students understand existing code.
+
+It is to help them become independent programmers who can understand and write code themselves.

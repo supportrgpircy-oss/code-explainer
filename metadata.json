@@ -1,0 +1,6 @@
+{
+  "name": "CodeTutor AI",
+  "description": "Understand Code. Master Logic. Interactive AI programming tutor with synchronized line-by-line explanations, execution visualization, voice narration, and live tutoring.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
